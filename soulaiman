@@ -1,0 +1,53 @@
+<?php
+ //Vragen
+
+ echo "Wat is je naam?";
+ $naam = trim(fgets(STDIN));  // 1. $ = een variabele, Hier word info in opgeslagen
+                              //    $naam = "Soulaiman"; nu is Soulaiman opgeslagen in $name
+                              //    = Stopt de waarde in de variabele
+
+                              // 2. fgets = Leest een regel tekst (functie)
+                              //    SIDIN = Standaard invoer, wat je in cmd typt
+                              //    trim = Haalt de spaties en enters weg
+
+                              // 3. (...) = Voert de functie uit wat hier tussen staat
+
+echo "Datum van vandaag (dd-mm-yyyy)? ";
+$datum = trim(fgets(STDIN));
+
+echo "Hoeveel uren heb je gewerkt? ";
+$uren = trim(fgets(STDIN));
+
+echo "Project of taak? ";
+$project = trim(fgets(STDIN));
+
+echo "Opmerkingen (optioneel)? ";
+$opmerkingen = trim(fgets(STDIN));
+
+// Hier is het bestand
+$bestand = 'uren.csv';
+
+// Controleert of bestand al bestaat
+$bestaat = file_exists($bestand);
+
+// a=append opent het bestand  fopen= opent
+$fp = fopen($bestand, 'a');
+
+// Als het bestand nieuw is, voeg header toe
+if (!$bestaat) {
+    fputcsv($fp, ['Naam', 'Datum', 'Uren', 'Project', 'Opmerkingen']);
+}
+
+// Zonder $fp weet PHP niet waar het naartoe moet schrijven of lezen
+fputcsv($fp, [$naam, $datum, $uren, $project, $opmerkingen]);
+
+fclose($fp);
+
+echo "De gegevens zijn succesvol opgeslagen in $bestand\n";
+?>
+
+                                    
+
+// CSV bestand vragen 
+
+?>
